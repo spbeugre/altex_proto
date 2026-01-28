@@ -6,8 +6,8 @@
 
 
 commandes_fields:
-  # Identification
-  - id
+  # Codeentification
+  - Code
   - $nomClient
   - $typeClient
   - $projet
@@ -35,12 +35,6 @@ commandes_fields:
   - $totalTx2
   - $escompte
   
-  # Fiscalité
-  - $tauxTaxe
-  - $tauxTaxe2
-  - $codeTaxe
-  - $codeTaxe2
-  
   # Logistique
   - $typeExped
   - $typeTransport
@@ -48,16 +42,15 @@ commandes_fields:
   - $transporteur
 
 etapes_fields:
-  # Identification
-  - id
+  # Codeentification
+  - Code
   # Statut
   - $statut
   #- $dateCreation
 
 stores_fields:
-  # Identification
-  - id
-  - $code
+  # Codeentification
+  - Code
   
   # Classification produit
   - produit
@@ -91,10 +84,9 @@ stores_fields:
   - $totalDetail
 
 stores_cell_fields:
-  # Identification
-  - id
-  - $code
-  
+  # Codeentification
+  - Code
+ 
   # Classification produit
   - produit
   - produitLigne
@@ -125,9 +117,8 @@ stores_cell_fields:
   - $totalDetail
 
 adresses_fields:
-  # Identification
-  - id
-  - $code
+  # Codeentification
+  - Code
   # Géolocalisation
   - $pays
   - $etatProv
@@ -135,9 +126,16 @@ adresses_fields:
   - $codePost
 
 projets_fields:
-  # Identification
-  - id
+  # Codeentification
+  - Code
   # Contacts
   - $nomRepresentant
 
 commentaires_fields:
+   
+  # Contenu
+  - Code
+  - $commentaire
+  # Classification
+  - $typeEmetteur
+

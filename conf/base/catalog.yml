@@ -35,3 +35,14 @@ projetEW:
     low_memory: True
   save_args:
     compression: "snappy"
+
+
+
+"{table}_primary":
+  type: polars.EagerPolarsDataset
+  filepath: data/03_primary/{table}.parquet
+  file_format: parquet
+  load_args:
+    low_memory: True
+  save_args:
+    compression: "snappy"
