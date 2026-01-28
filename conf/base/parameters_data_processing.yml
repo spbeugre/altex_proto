@@ -1,0 +1,143 @@
+# This is a boilerplate parameters config generated for pipeline 'data_processing'
+# using Kedro 1.1.1.
+#
+# Documentation for this file format can be found in "Parameters"
+# Link: https://docs.kedro.org/en/1.1.1/configuration/parameters.html
+
+
+commandes_fields:
+  # Identification
+  - id
+  - $nomClient
+  - $typeClient
+  - $projet
+  
+  # Temporalité
+  - $dateCreation
+  
+  # Classification
+  - $type
+  - $typeProcess
+  
+  # Qualité/Statuts
+  - $enErreur
+  - $enPSD
+  
+  # Quantités
+  - $qteItems
+  
+  # Montants
+  - $total
+  - $totalHT
+  - $totalDetail
+  - $totalEsc
+  - $totalTx1
+  - $totalTx2
+  - $escompte
+  
+  # Fiscalité
+  - $tauxTaxe
+  - $tauxTaxe2
+  - $codeTaxe
+  - $codeTaxe2
+  
+  # Logistique
+  - $typeExped
+  - $typeTransport
+  - $typeTransportConsom
+  - $transporteur
+
+etapes_fields:
+  # Identification
+  - id
+  # Statut
+  - $statut
+  #- $dateCreation
+
+stores_fields:
+  # Identification
+  - id
+  - $code
+  
+  # Classification produit
+  - produit
+  - produitLigne
+  - produitCat
+  - produitType
+  
+  # Quantités et unités
+  - $qte
+  - $unit
+  - $unitDetail
+  
+  # Caractéristiques techniques
+  - dissimDesign
+  - dissim
+  - dissimTaille
+  - leveeType
+  - levee
+  - base
+  - mecanisme
+  - segmentation
+  
+  # Matériaux
+  - tissu
+  - couleurTissu
+  - tissuSens
+  
+  # Montants
+  - $pourcEsc
+  - $sousTotal
+  - $totalDetail
+
+stores_cell_fields:
+  # Identification
+  - id
+  - $code
+  
+  # Classification produit
+  - produit
+  - produitLigne
+  - produitCat
+  - produitType
+  
+  # Quantités et unités
+  - $qte
+  - $unit
+  - $unitDetail
+  
+  # Caractéristiques techniques
+  - dissimDesign
+  - dissim
+  - leveeType
+  - levee
+  - mecanisme
+  - segmentation
+  
+  # Matériaux
+  - tissu
+  - couleurTissu
+  - tissuSensIng
+  
+  # Montants
+  - $pourcEsc
+  - $sousTotal
+  - $totalDetail
+
+adresses_fields:
+  # Identification
+  - id
+  - $code
+  # Géolocalisation
+  - $pays
+  - $etatProv
+  - $ville
+  - $codePost
+
+projets_fields:
+  # Identification
+  - id
+  # Contacts
+  - $nomRepresentant
+
+commentaires_fields:

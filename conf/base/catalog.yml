@@ -2,3 +2,36 @@
 #
 # Documentation for this file format can be found in "The Data Catalog"
 # Link: https://docs.kedro.org/en/stable/data/data_catalog.html
+
+
+commEW:
+  type: pandas.SQLQueryDataset
+  sql: "SELECT Code,DocumXML,EveXML FROM CommEW"
+  credentials: altex_prod_db
+  execution_options:
+    stream_results: true
+
+projetEW:
+  type: pandas.SQLQueryDataset
+  sql: "SELECT Code,ProjetXML FROM ProjetEW"
+  credentials: altex_prod_db
+  execution_options:
+    stream_results: true
+
+"{table}_raw":
+  type: polars.EagerPolarsDataset
+  filepath: data/01_raw/{table}.parquet
+  file_format: parquet
+  load_args:
+    low_memory: True
+  save_args:
+    compression: "snappy"
+
+"{table}_intermediate":
+  type: polars.EagerPolarsDataset
+  filepath: data/02_intermediate/{table}.parquet
+  file_format: parquet
+  load_args:
+    low_memory: True
+  save_args:
+    compression: "snappy"

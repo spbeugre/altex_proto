@@ -52,3 +52,6 @@ kedro_init_version = "1.1.1"
 tools = "['Documentation', 'Data Structure']"
 example_pipeline = "False"
 source_dir = "src"
+
+[tool.kedro_telemetry]
+project_id = "c3e507ce1e5c40fb8dee740ad76acf94"
