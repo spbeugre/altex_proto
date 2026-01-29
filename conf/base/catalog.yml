@@ -49,11 +49,9 @@ projetEW:
 
 
 "{table}_model":
-
-  type: polars.EagerPolarsDataset
-  filepath: data/06_models/{table}.parquet
-  file_format: parquet
-  load_args:
-    low_memory: True
+  type: ibis.TableDataset
+  table_name: "{table}"
+  credentials: dwh_cred
   save_args:
-    compression: "snappy"
+    materialized: table
+    mode: append
