@@ -7,7 +7,7 @@ import re
 
 def _convert_xml_nodes_to_dict(
     xml_content,
-    selected_tags = None,
+    selected_tags=None,
 ):
     """
     Convertit un seul XML en dictionnaire.
@@ -25,12 +25,14 @@ def _convert_xml_nodes_to_dict(
         tag = node.tag
 
         if selected_tags is not None and tag in selected_tags:
-          
+
             props = {
                 "text": node.text.strip() if node.text and node.text.strip() else None,
                 "niveau": tree.getpath(node),
                 "parent": (
-                    tree.getpath(node.getparent()) if node.getparent() is not None else None
+                    tree.getpath(node.getparent())
+                    if node.getparent() is not None
+                    else None
                 ),
             }
 
@@ -39,16 +41,16 @@ def _convert_xml_nodes_to_dict(
 
             result[tag].append(props)
         else:
-            continue    
+            continue
 
     return dict(result)
 
 
 def _xml_to_tag_dfs_simple(
     xml_series,
-    id_values,                    # liste, série ou iterable d'identifiants
+    id_values,  # liste, série ou iterable d'identifiants
     selected_tags=None,
-    id_column="doc_id"            # nom de colonne que tu veux
+    id_column="doc_id",  # nom de colonne que tu veux
 ):
     by_tag = defaultdict(list)
 
@@ -61,10 +63,7 @@ def _xml_to_tag_dfs_simple(
             continue
 
         # On n'envoie PAS id_values ici
-        doc = _convert_xml_nodes_to_dict(
-            xml_str,
-            selected_tags=selected_tags
-        )
+        doc = _convert_xml_nodes_to_dict(xml_str, selected_tags=selected_tags)
 
         for tag, rows in doc.items():
             # On ajoute l'identifiant à CHAQUE ligne de ce document
@@ -77,11 +76,8 @@ def _xml_to_tag_dfs_simple(
 
 
 def _extract_xml_tags(
-    df: pl.DataFrame,
-    id_col: str,
-    tags: set = {"obj", "prop"}
+    df: pl.DataFrame, id_col: str, tags: set = {"obj", "prop"}
 ) -> dict[str, pl.DataFrame]:
-
     """
     Extrait les tags demandés de toutes les colonnes dont le nom contient 'xml' (insensible à la casse).
     """
@@ -89,11 +85,7 @@ def _extract_xml_tags(
     column_names = df.columns
 
     # Filtre insensible à la casse
-    xml_cols = [
-        col_name
-        for col_name in column_names
-        if "xml" in col_name.lower()
-    ]
+    xml_cols = [col_name for col_name in column_names if "xml" in col_name.lower()]
 
     if not xml_cols:
         return {}
@@ -103,7 +95,7 @@ def _extract_xml_tags(
     for col in xml_cols:
         # On récupère les deux séries une seule fois (plus performant)
         xml_series = df[col]
-        id_series  = df[id_col]
+        id_series = df[id_col]
 
         for xml_content, doc_id in zip(xml_series, id_series):
             if xml_content and isinstance(xml_content, str):
@@ -112,15 +104,10 @@ def _extract_xml_tags(
                     for item in items:
                         by_tag[tag].append({**item, id_col: doc_id})
 
-    return {
-        tag: pl.DataFrame(rows)
-        for tag, rows in by_tag.items()
-        if rows
-    }
+    return {tag: pl.DataFrame(rows) for tag, rows in by_tag.items() if rows}
 
 
-
-def get_data_props_by_class(objs, props, class_name, id_col="id",selected_cols=None):
+def get_data_props_by_class(objs, props, class_name, id_col="id", selected_cols=None):
     """
     Joint les objets d'une classe avec leurs propriétés et pivote sur le nom.
 
@@ -162,10 +149,9 @@ def get_data_props_by_class(objs, props, class_name, id_col="id",selected_cols=N
     if selected_cols is not None:
         result = result_pivot.select(selected_cols)
     else:
-        result = result_pivot 
-    
-    return result 
+        result = result_pivot
 
+    return result
 
 
 def correct_type_column(
@@ -203,6 +189,8 @@ def correct_type_column(
     )
 
     return df.with_columns(detected_type.alias(type_col))
+
+
 def search_type(props: pl.DataFrame, prop: str) -> str | None:
     """
     Retourne le type le plus fréquent (sous forme de str) pour une propriété donnée.
@@ -231,7 +219,7 @@ def cast_dataframe_auto(df: pl.DataFrame, props: pl.DataFrame) -> pl.DataFrame:
     Utilise la détection automatique de type basée sur le contenu réel.
     """
     cast_exprs = []
-    
+
     props = correct_type_column(props)
 
     for col_name in df.columns:
@@ -334,6 +322,7 @@ def cast_dataframe_auto(df: pl.DataFrame, props: pl.DataFrame) -> pl.DataFrame:
 
     return df.with_columns(cast_exprs)
 
+
 def corriger_psd(
     df: pl.DataFrame, col_enpsd: str, value: str, replace_by: str
 ) -> pl.DataFrame:
@@ -353,6 +342,7 @@ def corriger_psd(
             cs.string().str.replace_all(regex, replace_by),
         ]
     )
+
 
 def nettoyer_categories(df: pl.DataFrame, to_null: bool = True) -> pl.DataFrame:
     """
@@ -394,6 +384,7 @@ def nettoyer_categories(df: pl.DataFrame, to_null: bool = True) -> pl.DataFrame:
 
     return df.with_columns(exprs)
 
+
 def nettoyer_pattern(df, colonnes_patterns, case_insensitive=True):
     """
     Supprime des patterns spécifiques dans les colonnes.
@@ -428,10 +419,10 @@ def nettoyer_pattern(df, colonnes_patterns, case_insensitive=True):
 
     return df.with_columns(exprs)
 
+
 def uppercase_strings(df):
-    return df.with_columns(
-        pl.col(pl.Utf8).str.to_uppercase()
-    )
+    return df.with_columns(pl.col(pl.Utf8).str.to_uppercase())
+
 
 def clean_colname(df: pl.DataFrame, pattern: str = r"\$") -> pl.DataFrame:
     return df.rename(lambda c: re.sub(pattern, "", c.lower()))

@@ -4,22 +4,30 @@ generated using Kedro 1.1.1
 """
 
 from kedro.pipeline import Node, Pipeline  # noqa
-from .nodes import extract_objs_and_props,select_processing_objects
+from .nodes import extract_objs_and_props, select_processing_objects
+
 
 def create_pipeline(**kwargs) -> Pipeline:
-    return Pipeline([
-        Node(
-            func=extract_objs_and_props,
-            inputs="commandes_raw",
-            outputs ={"objs":"objs_commandes_intermediate","props":"props_commandes_intermediate"}
-        ),
-         Node(
-            func=extract_objs_and_props,
-            inputs="projets_raw",
-            outputs ={"objs":"objs_projets_intermediate","props":"props_projets_intermediate"}
-        ),
-        Node(        
-                func= select_processing_objects,
+    return Pipeline(
+        [
+            Node(
+                func=extract_objs_and_props,
+                inputs="commandes_raw",
+                outputs={
+                    "objs": "objs_commandes_intermediate",
+                    "props": "props_commandes_intermediate",
+                },
+            ),
+            Node(
+                func=extract_objs_and_props,
+                inputs="projets_raw",
+                outputs={
+                    "objs": "objs_projets_intermediate",
+                    "props": "props_projets_intermediate",
+                },
+            ),
+            Node(
+                func=select_processing_objects,
                 inputs=[
                     "objs_commandes_intermediate",
                     "props_commandes_intermediate",
@@ -33,8 +41,8 @@ def create_pipeline(**kwargs) -> Pipeline:
                     "params:projets_fields",
                     "params:adresses_fields",
                 ],
-                outputs=["commandes_primary","projets_primary","produits_primary"],
+                outputs=["commandes_primary", "projets_primary", "produits_primary"],
                 name="select_processing_objects",
             ),
-        
-    ])
+        ]
+    )

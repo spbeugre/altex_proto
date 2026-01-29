@@ -46,3 +46,14 @@ projetEW:
     low_memory: True
   save_args:
     compression: "snappy"
+
+
+"{table}_model":
+
+  type: polars.EagerPolarsDataset
+  filepath: data/06_models/{table}.parquet
+  file_format: parquet
+  load_args:
+    low_memory: True
+  save_args:
+    compression: "snappy"

@@ -51,6 +51,7 @@ etapes_fields:
 stores_fields:
   # Codeentification
   - Code
+  - $code
   
   # Classification produit
   - produit
@@ -86,6 +87,7 @@ stores_fields:
 stores_cell_fields:
   # Codeentification
   - Code
+  - $code
  
   # Classification produit
   - produit
