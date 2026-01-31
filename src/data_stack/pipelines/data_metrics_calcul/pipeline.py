@@ -25,7 +25,7 @@ def create_pipeline(**kwargs):
                     "dim_prix_sur_demande_model",
                     "dim_geolocalisation_model"
                 ],
-                outputs="client_metrics",
+                outputs="metrics_clients_metrics",
                 name="calcul_metrics_clients_node"
             ),
 
@@ -39,7 +39,7 @@ def create_pipeline(**kwargs):
                     "dim_marche_model",
                     "dim_prix_sur_demande_model"
                 ],
-                outputs="produit_metrics",
+                outputs="metrics_produit_metrics",
                 name="calcul_metrics_produits_node"
             ),
 
@@ -55,7 +55,7 @@ def create_pipeline(**kwargs):
                     "dim_geolocalisation_model",
                     "dim_prix_sur_demande_model"
                 ],
-                outputs="client_contingence_metrics",
+                outputs="metrics_client_produits_contingence_metrics",
                 name="calcul_contingence_client_produit_node"
             ),
 
@@ -69,7 +69,7 @@ def create_pipeline(**kwargs):
                     "dim_geolocalisation_model",
                     "dim_prix_sur_demande_model"
                 ],
-                outputs="service_metrics",
+                outputs="metrics_services_metrics",
                 name="calcul_metrics_services_node"
             ),
 
@@ -83,7 +83,7 @@ def create_pipeline(**kwargs):
                     "dim_prix_sur_demande_model",
                     "dim_representant_model"
                 ],
-                outputs="representants_metrics",
+                outputs="metrics_representants_metrics",
                 name="calcul_metrics_representants_node"
             )
         ]

@@ -55,3 +55,13 @@ projetEW:
   save_args:
     materialized: table
     mode: append
+
+
+
+"{table}_metrics":
+  type: ibis.TableDataset
+  table_name: "{table}"
+  credentials: dwh_cred
+  save_args:
+    materialized: table
+    mode: append

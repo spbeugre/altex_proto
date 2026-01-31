@@ -55,10 +55,10 @@ def calcul_metrics_clients(
         )
     )
 
-    today = ibis.literal(date.today())
-    metrics_client = metrics_client.mutate(
+    #today = ibis.literal(date.today())
+    """metrics_client = metrics_client.mutate(
        recency_days=(today - metrics_client.dernier_achat).cast('int32')
-    )
+    )"""
 
     return metrics_client
 
